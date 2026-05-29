@@ -26,7 +26,7 @@ def listen_for_quit():
 
 def main():
     settings = Settings()
-    camera = Camera(settings.CAMERA_INDEX)
+    camera = Camera(settings)
     detector = PhoneDetector(settings)
     shamer = Shamer(settings)
 

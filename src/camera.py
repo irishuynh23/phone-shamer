@@ -7,13 +7,13 @@ from config.settings import Settings
 
 
 class Camera:
-    def __init__(self, index: int = 0):
-        self.cap = cv2.VideoCapture(index)
+    def __init__(self, settings: Settings):
+        self.cap = cv2.VideoCapture(settings.CAMERA_INDEX)
         if not self.cap.isOpened():
-            raise RuntimeError(f"❌ Cannot open camera at index {index}")
+            raise RuntimeError(f"❌ Cannot open camera at index {settings.CAMERA_INDEX}")
 
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, settings.FRAME_WIDTH)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, settings.FRAME_HEIGHT)
 
     def read(self):
         """Return a frame, or None on failure."""

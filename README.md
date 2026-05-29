@@ -87,7 +87,7 @@ phone-shamer/
   - Only the COCO **cell phone** class is detected — remotes or phone-like objects may trigger false positives.
 
 - **Laggy video**
-  - Lower `FRAME_WIDTH` / `FRAME_HEIGHT` in `config/settings.py` (note: `camera.py` currently uses 1280×720; align code if you change those values).
+  - Lower `FRAME_WIDTH` / `FRAME_HEIGHT` in `config/settings.py` if the feed is laggy.
 
 - **Demo GIF not showing in Cursor preview**
   - Large local GIFs often fail in the editor preview; the file should render on GitHub after push. Open `demo/phone-shamer-demo.gif` directly to verify it plays.
